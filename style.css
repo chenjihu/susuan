@@ -1,0 +1,372 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', Arial, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+    font-size: 28px;
+}
+
+h2 {
+    color: #34495e;
+    font-size: 18px;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 8px;
+}
+
+h3 {
+    color: #555;
+    font-size: 14px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.settings-panel {
+    margin-bottom: 30px;
+}
+
+.section {
+    margin-bottom: 25px;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+}
+
+.checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 10px;
+}
+
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.checkbox-group input[type="checkbox"] {
+    margin-right: 6px;
+    cursor: pointer;
+    width: 16px;
+    height: 16px;
+}
+
+.range-settings {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.range-group {
+    background-color: white;
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+}
+
+.range-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: #555;
+}
+
+.range-group input[type="number"] {
+    width: 70px;
+    padding: 5px 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.range-group input[type="checkbox"] {
+    margin-right: 6px;
+    width: 14px;
+    height: 14px;
+}
+
+.section > label {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.section > label input[type="number"] {
+    width: 100px;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    margin-left: 10px;
+}
+
+.button-group {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.print-tips {
+    margin-top: 25px;
+    padding: 15px 20px;
+    background-color: #fff3cd;
+    border-left: 4px solid #ffc107;
+    border-radius: 6px;
+}
+
+.print-tips h3 {
+    color: #856404;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.print-tips p {
+    color: #856404;
+    font-size: 14px;
+    margin: 8px 0;
+    line-height: 1.6;
+}
+
+.print-tips strong {
+    color: #664d03;
+    font-weight: 600;
+}
+
+.btn-primary, .btn-secondary {
+    padding: 12px 40px;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background-color: #3498db;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+}
+
+.btn-secondary {
+    background-color: #27ae60;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: #229954;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(39, 174, 96, 0.3);
+}
+
+#printArea {
+    margin-top: 30px;
+}
+
+@media print {
+    #printArea {
+        margin: 0;
+        padding: 0;
+    }
+}
+
+.page {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 0;
+    margin: 20px auto;
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    box-sizing: border-box;
+}
+
+.section-block {
+    margin-bottom: 20px;
+    padding: 0 15mm;
+}
+
+.section-block:first-child {
+    padding-top: 15mm;
+}
+
+.section-block:last-child {
+    padding-bottom: 15mm;
+}
+
+.section-header {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: #ecf0f1;
+    border-left: 4px solid #3498db;
+    display: flex;
+    align-items: center;
+}
+
+.date-blank {
+    display: inline-block;
+    border-bottom: 1px solid #333;
+    min-width: 120px;
+    margin-left: 10px;
+    min-height: 20px;
+}
+
+.problems-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px 15px;
+    margin-top: 10px;
+}
+
+.problems-grid:has(.problem-item-mixed) {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.problem-item {
+    font-size: 15px;
+    line-height: 1.8;
+    display: flex;
+    align-items: center;
+}
+
+.problem-item-mixed {
+    font-size: 14px;
+}
+
+.problem-number {
+    font-weight: 600;
+    margin-right: 4px;
+    color: #555;
+    min-width: 12px;
+}
+
+.blank {
+    display: inline-block;
+    border-bottom: 1px solid #333;
+    min-width: 50px;
+    text-align: center;
+    margin: 0 3px;
+    height: 1.2em;
+}
+
+@media print {
+    @page {
+        size: A4;
+        margin: 0;
+    }
+
+    html, body {
+        background-color: white;
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    #printArea {
+        display: block;
+        margin: 0;
+        padding: 0;
+    }
+
+    .page {
+        display: block;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        position: relative;
+    }
+
+    .page:not(:first-child) {
+        page-break-before: always;
+    }
+
+    .section-block {
+        padding: 0 15mm;
+        margin-bottom: 20px;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .section-block:first-child {
+        padding-top: 15mm;
+    }
+
+    .section-block:last-child {
+        padding-bottom: 15mm;
+    }
+
+    .problems-grid {
+        orphans: 2;
+        widows: 2;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+
+    .range-settings {
+        grid-template-columns: 1fr;
+    }
+
+    .checkbox-group {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .btn-primary, .btn-secondary {
+        width: 100%;
+    }
+
+    .page {
+        width: 100%;
+        min-height: auto;
+        padding: 10mm;
+    }
+
+    .problems-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

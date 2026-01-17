@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小学速算题生成器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container no-print">
+        <h1>小学速算题生成器</h1>
+        
+        <div class="settings-panel">
+            <div class="section">
+                <h2>运算类型</h2>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" id="enableAdd" checked> 加法</label>
+                    <label><input type="checkbox" id="enableSubtract" checked> 减法</label>
+                    <label><input type="checkbox" id="enableMultiply"> 乘法</label>
+                    <label><input type="checkbox" id="enableDivide"> 除法</label>
+                </div>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" id="mixedAddSub"> 加减混合</label>
+                    <label><input type="checkbox" id="allowNegative"> 允许负数结果</label>
+                    <label><input type="checkbox" id="fillBlank"> 填空形式</label>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>数值范围设置</h2>
+                <div class="range-settings">
+                    <div class="range-group">
+                        <h3>加法</h3>
+                        <label>加数1: <input type="number" id="add1Min" value="0" min="0"> - <input type="number" id="add1Max" value="100" min="0"></label>
+                        <label>加数2: <input type="number" id="add2Min" value="0" min="0"> - <input type="number" id="add2Max" value="100" min="0"></label>
+                    </div>
+                    
+                    <div class="range-group">
+                        <h3>减法</h3>
+                        <label>被减数: <input type="number" id="subMinuendMin" value="0" min="0"> - <input type="number" id="subMinuendMax" value="100" min="0"></label>
+                        <label>减数: <input type="number" id="subSubtrahendMin" value="0" min="0"> - <input type="number" id="subSubtrahendMax" value="100" min="0"></label>
+                    </div>
+                    
+                    <div class="range-group">
+                        <h3>乘法</h3>
+                        <label>被乘数: <input type="number" id="mulMultiplicandMin" value="1" min="0"> - <input type="number" id="mulMultiplicandMax" value="10" min="0"></label>
+                        <label>乘数: <input type="number" id="mulMultiplierMin" value="1" min="0"> - <input type="number" id="mulMultiplierMax" value="10" min="0"></label>
+                    </div>
+                    
+                    <div class="range-group">
+                        <h3>除法</h3>
+                        <label>被除数: <input type="number" id="divDividendMin" value="1" min="0"> - <input type="number" id="divDividendMax" value="100" min="0"></label>
+                        <label>除数: <input type="number" id="divDivisorMin" value="1" min="1"> - <input type="number" id="divDivisorMax" value="10" min="1"></label>
+                        <label><input type="checkbox" id="divNoRemainder" checked> 整除（无余数）</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>页面布局</h2>
+                <label>每页题目数量: <input type="number" id="problemsPerPage" value="40" min="1" max="100"></label>
+                <label>每页分成几部分: <input type="number" id="sectionsPerPage" value="2" min="1" max="10"></label>
+                <label>生成页数: <input type="number" id="totalPages" value="1" min="1" max="20"></label>
+            </div>
+
+            <div class="button-group">
+                <button id="generateBtn" class="btn-primary">生成题目</button>
+                <button id="printBtn" class="btn-secondary">打印</button>
+            </div>
+
+            <div class="print-tips">
+                <h3>💡 打印提示</h3>
+                <p>打印时请在浏览器打印设置中<strong>取消勾选"页眉和页脚"</strong>，以避免出现多余的空白页。</p>
+                <p>Chrome浏览器：更多设置 → 取消勾选"页眉和页脚"</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="printArea"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
