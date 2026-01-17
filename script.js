@@ -197,6 +197,41 @@ class ArithmeticGenerator {
         return html;
     }
 
+    problemToString(problem) {
+        if (problem.isMixed) {
+            return `${problem.num1}${problem.operator1}${problem.num2}${problem.operator2}${problem.num3}`;
+        }
+        return `${problem.num1}${problem.operator}${problem.num2}`;
+    }
+
+    generateUniqueProblem(usedProblems, sameNumberSubtractionCount, maxAttempts = 50) {
+        for (let attempt = 0; attempt < maxAttempts; attempt++) {
+            const problem = this.generateProblem();
+            const problemKey = this.problemToString(problem);
+            
+            if (usedProblems.has(problemKey)) {
+                continue;
+            }
+            
+            if (problem.operator === '-' && problem.num1 === problem.num2) {
+                if (sameNumberSubtractionCount.total >= 2) {
+                    continue;
+                }
+                const sameSubKey = `same-${problem.num1}`;
+                if (sameNumberSubtractionCount.used.has(sameSubKey)) {
+                    continue;
+                }
+                sameNumberSubtractionCount.used.add(sameSubKey);
+                sameNumberSubtractionCount.total++;
+            }
+            
+            usedProblems.add(problemKey);
+            return problem;
+        }
+        
+        return this.generateProblem();
+    }
+
     generate() {
         this.settings = this.getSettings();
         
@@ -219,6 +254,8 @@ class ArithmeticGenerator {
             const pageDiv = document.createElement('div');
             pageDiv.className = page === totalPages - 1 ? 'page page-last' : 'page';
             
+            const usedProblems = new Set();
+            const sameNumberSubtractionCount = { total: 0, used: new Set() };
             const problemsPerSection = Math.floor(problemsPerPage / sectionsPerPage);
             
             for (let section = 0; section < sectionsPerPage; section++) {
@@ -234,7 +271,7 @@ class ArithmeticGenerator {
                 problemsGrid.className = 'problems-grid';
                 
                 for (let i = 0; i < problemsPerSection; i++) {
-                    const problem = this.generateProblem();
+                    const problem = this.generateUniqueProblem(usedProblems, sameNumberSubtractionCount);
                     const problemIndex = section * problemsPerSection + i + 1;
                     problemsGrid.innerHTML += this.formatProblem(problem, problemIndex);
                 }
